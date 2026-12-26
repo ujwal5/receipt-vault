@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Receipt Vault - Bills, Warranty and Renewal Alerts</title>
+<meta name="description" content="Your personal money memory. Save receipts, track warranty, return windows, service dates, subscriptions and renewals with smart alerts.">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Receipt Vault">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="icons/icon-192.png" alt="Receipt Vault icon"><div><strong>Receipt Vault</strong><span>Your personal money memory</span></div></div>
+  <button id="installBtn" class="btn ghost hidden">Install app</button>
+</header>
+
+<main>
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <p class="eyebrow">Bills. Warranty. Renewals. Sorted.</p>
+      <h1>Never lose a bill.<br>Never miss a deadline.</h1>
+      <p class="sub">Save receipts once. Receipt Vault tracks warranty, return windows, service dates, insurance and subscriptions, then alerts you before money is lost.</p>
+      <div class="hero-actions"><button class="btn primary" data-open-add>Add receipt</button><button class="btn light" data-goto="alerts">View alerts</button></div>
+      <div class="install-hint" id="iosHint">On iPhone: tap Share, then Add to Home Screen.</div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="section-head"><h2>Expiring soon</h2><button class="link" data-goto="vault">See vault</button></div>
+    <div id="expiringList" class="cards"></div>
+
+    <div class="section-head"><h2>Smart alerts</h2><span class="muted">30, 7 and 1 day</span></div>
+    <div id="alertPreview" class="cards"></div>
+  </section>
+
+  <section id="view-vault" class="view">
+    <div class="section-head big"><div><h2>Vault</h2><p class="muted">Search receipts, warranty and renewals.</p></div><button class="btn primary" data-open-add>Add</button></div>
+    <input id="search" class="input" placeholder="Search product, shop, brand">
+    <div class="chips" id="filters">
+      <button data-filter="all" class="chip active">All</button><button data-filter="expiring" class="chip">Expiring</button><button data-filter="expired" class="chip">Expired</button><button data-filter="Electronics" class="chip">Electronics</button><button data-filter="Home" class="chip">Home</button><button data-filter="Vehicle" class="chip">Vehicle</button><button data-filter="Insurance" class="chip">Insurance</button>
+    </div>
+    <div id="vaultList" class="cards"></div>
+    <button id="clearDemo" class="btn danger-outline">Remove demo data</button>
+  </section>
+
+  <section id="view-alerts" class="view">
+    <div class="section-head big"><div><h2>Alerts</h2><p class="muted">Deadlines that protect your money.</p></div></div>
+    <div id="alertList" class="cards"></div>
+  </section>
+
+  <section id="view-money" class="view">
+    <div class="section-head big"><div><h2>Money</h2><p class="muted">Subscriptions and Roz Kharcha.</p></div></div>
+    <div class="panel"><h3>Subscription burn</h3><div id="subSummary"></div><div id="subList" class="cards"></div>
+      <form id="subForm" class="form inline"><input name="name" required placeholder="Netflix, Spotify, Gym"><input name="amount" required type="number" min="1" placeholder="Monthly Rs"><input name="nextDebit" required type="date"><button class="btn primary">Add subscription</button></form>
+    </div>
+    <div class="panel"><h3>Roz Kharcha</h3><p class="muted">Type like: chai 20, auto 80, swiggy 350</p>
+      <form id="expenseForm" class="form inline"><input id="expenseText" placeholder="chai 20, auto 80, swiggy 350"><button class="btn primary">Add expenses</button></form>
+      <div id="expenseSummary"></div><div id="expenseList" class="cards"></div>
+    </div>
+  </section>
+
+  <section id="view-more" class="view">
+    <div class="section-head big"><div><h2>More</h2><p class="muted">Privacy, install and data control.</p></div></div>
+    <div class="panel"><h3>Install on home screen</h3><p><strong>iPhone Safari:</strong> Share button, Add to Home Screen, Add.</p><p><strong>Android Chrome:</strong> Menu, Install app or Add to Home screen.</p><p class="muted">Works offline after first load. Data stays in this browser localStorage. No bank login.</p></div>
+    <div class="panel"><h3>Your data</h3><button id="exportBtn" class="btn">Export JSON backup</button> <button id="resetBtn" class="btn danger-outline">Reset all data</button></div>
+    <div class="panel"><h3>About</h3><p>Built by Ujwal Pathak. Receipt Vault helps households protect money locked in bills, warranty, service, returns and renewals.</p></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-goto="home" class="active">Home</button><button data-goto="vault">Vault</button><button data-open-add class="fab">+</button><button data-goto="alerts">Alerts</button><button data-goto="money">Money</button><button data-goto="more">More</button>
+</nav>
+
+<dialog id="itemDialog">
+  <form id="itemForm" method="dialog" class="form">
+    <h3 id="formTitle">Add receipt</h3><input type="hidden" name="id">
+    <label>Product<input name="product" required placeholder="Samsung fridge, iPhone, bike insurance"></label>
+    <div class="grid2"><label>Category<select name="category"><option>Electronics</option><option>Home</option><option>Vehicle</option><option>Insurance</option><option>Health</option><option>Other</option></select></label><label>Price Rs<input name="price" type="number" min="0" required></label></div>
+    <div class="grid2"><label>Brand<input name="brand"></label><label>Shop<input name="shop"></label></div>
+    <div class="grid2"><label>Purchase date<input name="purchaseDate" type="date" required></label><label>Warranty months<input name="warrantyMonths" type="number" min="0" value="12"></label></div>
+    <div class="grid2"><label>Return days<input name="returnDays" type="number" min="0" value="7"></label><label>Service due<input name="serviceDue" type="date"></label></div>
+    <div class="grid2"><label>Renewal date<input name="renewalDate" type="date"></label><label>Serial optional<input name="serial" autocomplete="off"></label></div>
+    <label>Notes<textarea name="notes" rows="2"></textarea></label>
+    <div class="row"><button type="button" class="btn" id="cancelDialog">Cancel</button><button class="btn primary" value="save">Save receipt</button></div>
+  </form>
+</dialog>
+
+<dialog id="detailDialog"><div id="detailBody"></div><button class="btn" id="closeDetail">Close</button></dialog>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
