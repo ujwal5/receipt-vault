@@ -15,7 +15,7 @@
   </a>
 </p>
 
-**Android:** Tap Download Android APK, open the latest successful build, download `ReceiptVault.apk` from Artifacts, then install it on your phone.
+**Android:** Tap Download Android APK to download `ReceiptVault.apk` directly from the GitHub Release, then install it on your phone.
 
 **iPhone:** Open the iOS PWA link in Safari, tap Share, then Add to Home Screen.
 
@@ -51,7 +51,7 @@ Receipt Vault turns those scattered bills into a deadline system.
 - Automatic warranty expiry and return last date calculation
 - Service due and renewal date tracking
 - Search and filter by category, expiring and expired status
-- Demo data clearly labelled and removable in one tap
+- Every user starts from zero.
 
 ### Smart alerts
 - Dashboard for money protected, expiring soon, renewals this month and open return windows
