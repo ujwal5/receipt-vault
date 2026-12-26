@@ -121,7 +121,7 @@ For installable PWA behaviour, serve over HTTPS in production. Localhost is trea
 
 ### Option A: APK
 
-Download `ReceiptVault.apk` from GitHub Actions artifacts or a GitHub Release, then install it on Android. Android may ask permission to install apps from the browser or file manager.
+1. Download `ReceiptVault.apk` directly from the GitHub Release: https://github.com/ujwal5/receipt-vault/releases/download/v1.0.0/ReceiptVault.apk
 
 ### Option B: PWA
 
@@ -157,7 +157,7 @@ gradle assembleDebug
 
 ### GitHub Actions
 
-This repo includes `.github/workflows/android-apk.yml`. On push to `main`, pull request, or manual workflow dispatch, GitHub Actions sets up JDK 17, Android SDK and Gradle, syncs the web app into Android assets, builds a debug APK and uploads `ReceiptVault.apk` as an artifact.
+Every push to `main` runs `.github/workflows/android-apk.yml`, builds the debug APK, and publishes `ReceiptVault.apk` to the GitHub Release.
 
 ## Deploy web and PWA
 
