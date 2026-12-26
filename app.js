@@ -1,4 +1,4 @@
-const KEY='receiptVault.v1';
+const KEY='receiptVault.v2.startZero';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const fmtDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Not set';
@@ -14,7 +14,7 @@ function demo(){const t=today();const d=n=>iso(new Date(t.getTime()+n*86400000))
 {id:'demo4',demo:true,product:'LG Washing Machine',category:'Home',brand:'LG',shop:'Reliance Digital',price:28990,purchaseDate:d(-20),warrantyMonths:24,returnDays:7,serviceDue:d(160),renewalDate:'',serial:'DEMO555111',notes:'Demo data.'}],
 subscriptions:[{id:'s1',demo:true,name:'Netflix',amount:649,nextDebit:d(4)},{id:'s2',demo:true,name:'Spotify',amount:119,nextDebit:d(11)},{id:'s3',demo:true,name:'Gym',amount:1200,nextDebit:d(20)}],
 expenses:[{id:'e1',demo:true,name:'chai',amount:20,category:'Food',date:iso(t)},{id:'e2',demo:true,name:'auto',amount:80,category:'Travel',date:iso(t)}]}}
-let state;try{state=JSON.parse(localStorage.getItem(KEY))||demo()}catch{state=demo()}
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||{items:[],subscriptions:[],expenses:[]}}catch{state={items:[],subscriptions:[],expenses:[]}}
 let filter='all';
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)};

@@ -7,7 +7,7 @@
 ### Your personal money memory for bills, warranty, returns, service and renewals.
 
 <p align="center">
-  <a href="https://github.com/ujwal5/receipt-vault/actions/workflows/android-apk.yml">
+  <a href="https://github.com/ujwal5/receipt-vault/releases/download/v1.0.0/ReceiptVault.apk">
     <img src="https://img.shields.io/badge/Download-Android%20APK-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK">
   </a>
   <a href="https://ujwal5.github.io/receipt-vault/">
