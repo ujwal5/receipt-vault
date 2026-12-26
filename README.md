@@ -1,6 +1,23 @@
+<p align="center">
+  <img src="icons/icon-192.png" alt="Receipt Vault app icon" width="128" height="128">
+</p>
+
 # Receipt Vault
 
 ### Your personal money memory for bills, warranty, returns, service and renewals.
+
+<p align="center">
+  <a href="https://github.com/ujwal5/receipt-vault/actions/workflows/android-apk.yml">
+    <img src="https://img.shields.io/badge/Download-Android%20APK-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK">
+  </a>
+  <a href="https://ujwal5.github.io/receipt-vault/">
+    <img src="https://img.shields.io/badge/Open-iOS%20PWA-black?style=for-the-badge&logo=apple&logoColor=white" alt="Open iOS PWA">
+  </a>
+</p>
+
+**Android:** Tap Download Android APK, open the latest successful build, download `ReceiptVault.apk` from Artifacts, then install it on your phone.
+
+**iPhone:** Open the iOS PWA link in Safari, tap Share, then Add to Home Screen.
 
 Receipt Vault helps households stop losing money to forgotten bills and missed deadlines. Save a receipt once, and the app tracks warranty expiry, return windows, service due dates, insurance renewal, subscription debits and daily expenses with smart alerts at 30, 7 and 1 day.
 
